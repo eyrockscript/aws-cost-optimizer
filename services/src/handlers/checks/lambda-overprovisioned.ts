@@ -80,7 +80,7 @@ export const handler = async (_event: SQSEvent): Promise<void> => {
       region,
       checkType: CHECK_TYPE,
       resourceId: name,
-      resourceArn: fn.FunctionArn,
+      ...(fn.FunctionArn !== undefined && { resourceArn: fn.FunctionArn }),
       title: `Over-provisioned Lambda: ${name}`,
       description: `${name} uses max ${maxMemUsedMb.toFixed(0)} MB but is configured with ${configuredMb} MB. Recommend reducing to ${recommendedMb} MB.`,
       monthlySavingsUsd,

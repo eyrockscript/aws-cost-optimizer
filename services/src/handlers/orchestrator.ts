@@ -1,5 +1,5 @@
 import { SendMessageCommand } from '@aws-sdk/client-sqs'
-import type { ScheduledEvent } from 'aws-lambda'
+import type { ScheduledEvent, Context } from 'aws-lambda'
 
 import { logger } from '../shared/logger.js'
 import { sqsClient } from '../shared/aws-clients.js'
@@ -15,8 +15,8 @@ const CHECK_NAMES = [
   'LAMBDA_OVERPROVISIONED',
 ] as const
 
-export const handler = async (event: ScheduledEvent): Promise<void> => {
-  logger.addContext({ requestId: event.id })
+export const handler = async (event: ScheduledEvent, context: Context): Promise<void> => {
+  logger.addContext(context)
   logger.info('Orchestrator triggered', { source: event.source })
 
   const results = await Promise.allSettled(

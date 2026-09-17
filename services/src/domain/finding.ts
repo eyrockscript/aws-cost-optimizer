@@ -87,7 +87,7 @@ export function createFinding(input: CreateFindingInput): Finding {
     region,
     checkType,
     resourceId,
-    resourceArn: input.resourceArn,
+    ...(input.resourceArn !== undefined && { resourceArn: input.resourceArn }),
     title: input.title,
     description: input.description,
     monthlySavingsUsd: input.monthlySavingsUsd,
@@ -96,7 +96,7 @@ export function createFinding(input: CreateFindingInput): Finding {
     metadata: input.metadata ?? {},
     detectedAt: now,
     updatedAt: now,
-    ttl,
+    ...(ttl !== undefined && { ttl }),
   }
 }
 

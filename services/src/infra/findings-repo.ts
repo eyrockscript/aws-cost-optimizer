@@ -37,9 +37,10 @@ export async function listActiveFindings(
       ExclusiveStartKey: exclusiveStartKey,
     }),
   )
+  const lastKey = result.LastEvaluatedKey as Record<string, unknown> | undefined
   return {
     items: (result.Items ?? []) as Finding[],
-    lastKey: result.LastEvaluatedKey as Record<string, unknown> | undefined,
+    ...(lastKey !== undefined && { lastKey }),
   }
 }
 

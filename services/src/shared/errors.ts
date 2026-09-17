@@ -41,7 +41,7 @@ export function toRfc7807(error: unknown): Rfc7807Problem {
       type: `https://errors.aws-cost-optimizer.dev/${error.type}`,
       title: error.message,
       status: error.statusCode,
-      detail: error.detail,
+      ...(error.detail !== undefined && { detail: error.detail }),
     }
   }
   return {
